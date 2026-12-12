@@ -3,7 +3,9 @@
 Página de cumpleaños interactiva por escenas, pensada para celular. HTML, CSS y JavaScript sin frameworks.
 
 ## Personalizar
-Edita `js/config.js`: nombre, mensajes y regalo.
+Edita `js/config.js`: nombre, mensajes y montos de cada globo.
+
+Foto opcional: `assets/foto.jpg` (proporción 4:5). Está en `.gitignore` para no publicarla.
 
 ## Estructura
 - `index.html`: escenas e ilustraciones

@@ -103,7 +103,7 @@ function irA(id) {
   const anterior = actual, nueva = document.getElementById(id);
   ocupado = true;
   anterior.classList.remove('activa'); anterior.classList.add('saliendo');
-  $('#fondo').classList.toggle('revelacion', id === 'e6' || id === 'e7');
+  $('#fondo').classList.toggle('revelacion', id === 'e6' || id === 'juego' || id === 'e7');
   luego(() => {
     anterior.classList.remove('saliendo');
     nueva.scrollTop = 0; nueva.classList.add('activa'); actual = nueva; ocupado = false;
@@ -115,30 +115,56 @@ function irA(id) {
 
 function vibrar(p) { if (navigator.vibrate) navigator.vibrate(p); }
 
+const { moneda, globos } = CONFIG.regalo;
+const TOTAL = globos.reduce((a, b) => a + b, 0);
+let suma = 0, pendientes = 0;
+
+function iniciarJuego() {
+  suma = 0; pendientes = globos.length;
+  $('#suma').textContent = moneda + '0';
+  $('#zonaGlobos').innerHTML = globos.map((v, i) =>
+    `<button class="globo" data-valor="${v}" aria-label="Reventar globo ${i + 1}"
+      style="--c:${COLORES[i % 3]};animation-delay:-${i * .6}s"><b>+${v}</b></button>`).join('');
+  irA('juego');
+}
+
+function reventar(globo) {
+  const r = globo.getBoundingClientRect();
+  globo.classList.add('roto'); globo.disabled = true; vibrar(40);
+  explosion(r.left + r.width / 2, r.top + 48, 34, 8);
+  suma += Number(globo.dataset.valor); pendientes--;
+  const s = $('#suma');
+  s.textContent = moneda + suma;
+  s.classList.remove('sube'); void s.offsetWidth; s.classList.add('sube');
+  if (!pendientes) luego(mostrarFinal, 1500);
+}
+
 function mostrarFinal() {
   $('#final').innerHTML =
     '<div class="paso corazon-regalo" style="--d:.3s">💝</div>' +
     `<h2 class="paso" style="--d:1.3s">${CONFIG.regalo.titulo}</h2>` +
-    `<p class="paso" style="--d:2.5s">${CONFIG.regalo.detalle}</p>` +
-    `<div class="paso monto" style="--d:4.2s"><span>${CONFIG.regalo.monto}</span></div>` +
-    '<h3 class="paso" style="--d:5.3s">¡Disfrútalo mucho! 😊✨</h3>' +
-    '<button class="paso otra-vez" style="--d:7s" id="reiniciar">↺ Ver otra vez</button>';
+    `<p class="paso" style="--d:2s">${CONFIG.regalo.detalle}</p>` +
+    `<div class="paso monto" style="--d:3s"><span>${moneda}${TOTAL}</span></div>` +
+    '<h3 class="paso" style="--d:4s">¡Disfrútalo mucho! 😊✨</h3>' +
+    '<button class="paso otra-vez" style="--d:5.5s" id="reiniciar">↺ Ver otra vez</button>';
   irA('e7');
   luego(() => {                       // el gran momento: aparece el monto
     flash(); vibrar([60,50,120]);
     const r = $('.monto').getBoundingClientRect();
     explosion(W / 2, r.top + r.height / 2, 190, 15);
     lluvia(130);
-  }, 4900);
-  [6200, 7400, 8600].forEach(ms => luego(() => explosion(azar(W * .15, W * .85), azar(H * .12, H * .4), 55, 8), ms));
-  luego(() => lluvia(60), 9500);
+  }, 3700);
+  [5000, 6200, 7400].forEach(ms => luego(() => explosion(azar(W * .15, W * .85), azar(H * .12, H * .4), 55, 8), ms));
+  luego(() => lluvia(60), 8300);
 }
 
 document.addEventListener('click', ev => {
   const b = ev.target.closest('button');
   if (!b || ocupado) return;
 
-  if (b.dataset.ir) {
+  if (b.classList.contains('globo')) {
+    reventar(b);
+  } else if (b.dataset.ir) {
     const r = b.getBoundingClientRect();
     explosion(r.left + r.width / 2, r.top, 26, 7);
     irA(b.dataset.ir);
@@ -157,7 +183,7 @@ document.addEventListener('click', ev => {
       const r = $('#sobre').getBoundingClientRect();
       flash(); explosion(W / 2, r.top + r.height * .2, 140, 13);
     }, 900);
-    luego(mostrarFinal, 2100);
+    luego(iniciarJuego, 2100);
   } else if (b.id === 'reiniciar') {
     relojes.forEach(clearTimeout); relojes = []; particulas = [];
     $('#regalo').classList.remove('abierto'); $('#sobre').classList.remove('abierto');

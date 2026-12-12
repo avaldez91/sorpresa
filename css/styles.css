@@ -144,3 +144,31 @@ svg.arte{display:block;width:100%;height:auto;overflow:visible}
   animation:tornasol 3s linear infinite;filter:drop-shadow(0 0 22px rgba(255,200,90,.75))}
 .otra-vez{background:none;border:1px solid rgba(255,255,255,.35);color:var(--texto);font:500 .95rem var(--sans);
   padding:13px 24px;min-height:48px;border-radius:99px;cursor:pointer}
+
+/* ---------- Foto ---------- */
+.polaroid{display:block;width:auto;height:min(27vh,250px);aspect-ratio:4/5;object-fit:cover;background:#fff;
+  padding:8px 8px 26px;border-radius:6px;rotate:-3deg;box-shadow:0 14px 34px rgba(0,0,0,.45);flex-shrink:0}
+#e5 .tarjeta{gap:8px;padding:18px 18px}
+#e5 h2{font-size:clamp(2rem,9vw,2.6rem)}
+#e5 p{font-size:clamp(.92rem,3.9vw,1.05rem);line-height:1.45}
+
+/* ---------- Juego de globos ---------- */
+#juego.activa .contenido{animation:subir .9s cubic-bezier(.2,.8,.2,1) both}
+.suma{font:700 clamp(3rem,16vw,4.4rem) var(--serif);font-variant-numeric:lining-nums;color:var(--oro);
+  text-shadow:0 0 22px rgba(255,200,90,.7)}
+.suma.sube{animation:pulso .45s ease}
+@keyframes pulso{45%{transform:scale(1.28)}}
+.zona-globos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;width:100%;max-width:330px}
+.globo{position:relative;width:92px;height:128px;border:0;background:none;cursor:pointer;
+  animation:mecer 3s ease-in-out infinite;touch-action:manipulation}
+.globo::before{content:"";position:absolute;left:6px;top:0;width:80px;height:98px;border-radius:50% 50% 48% 48%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75),var(--c) 28%,var(--c));
+  box-shadow:inset -8px -10px 18px rgba(0,0,0,.18),0 0 22px var(--c)}
+.globo::after{content:"";position:absolute;left:45px;top:97px;width:2px;height:30px;background:rgba(255,255,255,.55)}
+.globo:focus-visible{outline:3px solid var(--oro);border-radius:40px}
+.globo b{position:absolute;left:0;right:0;top:32px;font:700 1.4rem var(--sans);color:#fff;opacity:0}
+.globo.roto{animation:none;pointer-events:none}
+.globo.roto::before,.globo.roto::after{display:none}
+.globo.roto b{animation:sale .9s ease forwards;color:var(--oro)}
+@keyframes sale{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.5)}100%{opacity:.55;transform:translateY(-12px)}}
+@keyframes mecer{50%{transform:translateY(-10px) rotate(4deg)}}

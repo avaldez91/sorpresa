@@ -11,6 +11,7 @@ const CONFIG = {
   regalo: {
     titulo: 'Para que te engrías',
     detalle: 'Un pequeño regalo para que lo disfrutes como quieras.',
-    monto: 'S/100',
+    moneda: 'S/',
+    globos: [10, 25, 15, 30, 20],   // el total es la suma
   },
 };

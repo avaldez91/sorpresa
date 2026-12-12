@@ -105,6 +105,7 @@
 <section class="escena" id="e5">
  <div class="contenido">
   <div class="tarjeta">
+   <img class="polaroid" src="assets/foto.jpg" alt="Foto de Mabel" onerror="this.remove()">
    <h2>Para ti, <span style="white-space:nowrap"><span data-nombre>Mabel</span> <span class="emo">💗</span></span></h2>
    <p data-texto="mensaje1">Espero que hoy tengas un día bonito, que todo te salga muy bien y que este nuevo año venga acompañado de muchas cosas buenas.</p>
    <p data-texto="mensaje2">Pásala bonito, disfruta mucho y sonríe. 😊✨</p>
@@ -129,6 +130,16 @@
 </section>
 
 <!-- 7. Regalo final (se construye recién al llegar) -->
+<!-- Juego: los globos suman el regalo -->
+<section class="escena" id="juego">
+ <div class="contenido">
+  <h2>¡Revienta los globos!&nbsp;<span class="emo">🎈</span></h2>
+  <p>Cada uno guarda una parte de tu regalo.</p>
+  <div class="suma" id="suma" aria-live="polite"></div>
+  <div class="zona-globos" id="zonaGlobos"></div>
+ </div>
+</section>
+
 <section class="escena" id="e7"><div class="contenido" id="final"></div></section>
 </main>
 <canvas id="fx" aria-hidden="true"></canvas>
