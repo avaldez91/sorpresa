@@ -172,3 +172,8 @@ svg.arte{display:block;width:100%;height:auto;overflow:visible}
 .globo.roto b{animation:sale .9s ease forwards;color:var(--oro)}
 @keyframes sale{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.5)}100%{opacity:.55;transform:translateY(-12px)}}
 @keyframes mecer{50%{transform:translateY(-10px) rotate(4deg)}}
+
+/* ---------- Música ---------- */
+.sonido{position:fixed;z-index:40;top:max(12px,env(safe-area-inset-top));right:12px;width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);background:rgba(20,10,46,.6);font-size:1.25rem;cursor:pointer}
+.sonido[hidden]{display:none}

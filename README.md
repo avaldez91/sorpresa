@@ -7,6 +7,8 @@ Edita `js/config.js`: nombre, mensajes y montos de cada globo.
 
 Foto opcional: `assets/foto.jpg` (proporción 4:5). Está en `.gitignore` para no publicarla.
 
+Música opcional: `assets/musica.mp3`, también en `.gitignore`. Empieza con el primer toque.
+
 ## Estructura
 - `index.html`: escenas e ilustraciones
 - `css/styles.css`: estilos y animaciones

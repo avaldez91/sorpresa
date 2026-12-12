@@ -139,6 +139,23 @@ function reventar(globo) {
   if (!pendientes) luego(mostrarFinal, 1500);
 }
 
+const musica = $('#musica'), sonido = $('#sonido');
+function sonar() {
+  musica.volume = .7;
+  // Si el archivo no está, la página sigue igual y sin botón
+  musica.play().then(() => sonido.hidden = false).catch(() => {});
+}
+sonido.addEventListener('click', ev => {
+  ev.stopPropagation();
+  musica.muted = !musica.muted;
+  sonido.textContent = musica.muted ? '🔇' : '🔊';
+  sonido.setAttribute('aria-label', musica.muted ? 'Activar música' : 'Silenciar música');
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) musica.pause();
+  else if (!sonido.hidden) sonar();
+});
+
 function mostrarFinal() {
   $('#final').innerHTML =
     '<div class="paso corazon-regalo" style="--d:.3s">💝</div>' +
@@ -161,6 +178,7 @@ function mostrarFinal() {
 document.addEventListener('click', ev => {
   const b = ev.target.closest('button');
   if (!b || ocupado) return;
+  if (musica.paused) sonar();
 
   if (b.classList.contains('globo')) {
     reventar(b);
