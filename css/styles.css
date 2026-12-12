@@ -177,3 +177,9 @@ svg.arte{display:block;width:100%;height:auto;overflow:visible}
 .sonido{position:fixed;z-index:40;top:max(12px,env(safe-area-inset-top));right:12px;width:46px;height:46px;border-radius:50%;
   border:1px solid rgba(255,255,255,.35);background:rgba(20,10,46,.6);font-size:1.25rem;cursor:pointer}
 .sonido[hidden]{display:none}
+
+/* ---------- Cobrar regalo ---------- */
+.cobrar{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:54px}
+#aviso{font-size:.82rem;line-height:1.4;opacity:.9}
+#final{gap:clamp(6px,1.4vh,16px)}
+#final .corazon-regalo{font-size:3.4rem}

@@ -12,6 +12,11 @@ const CONFIG = {
     titulo: 'Para que te engrías',
     detalle: 'Un pequeño regalo para que lo disfrutes como quieras.',
     moneda: 'S/',
+    cobrar: {
+      boton: 'Cobrar mi regalo 💝',
+      enlace: 'https://www.tiktok.com/@avaldezh',
+      mensaje: '¡Ya reventé los globos! 🎈 Vengo por mi regalo 💝',
+    },
     globos: [10, 25, 15, 30, 20],   // el total es la suma
   },
 };

@@ -163,6 +163,8 @@ function mostrarFinal() {
     `<p class="paso" style="--d:2s">${CONFIG.regalo.detalle}</p>` +
     `<div class="paso monto" style="--d:3s"><span>${moneda}${TOTAL}</span></div>` +
     '<h3 class="paso" style="--d:4s">¡Disfrútalo mucho! 😊✨</h3>' +
+    `<a class="btn paso cobrar" style="--d:5s" id="cobrar" href="${CONFIG.regalo.cobrar.enlace}" target="_blank" rel="noopener">${CONFIG.regalo.cobrar.boton}</a>` +
+    '<small class="paso" style="--d:5.2s" id="aviso">Se copia un mensaje: toca «Mensaje», pégalo y envíalo 😉</small>' +
     '<button class="paso otra-vez" style="--d:5.5s" id="reiniciar">↺ Ver otra vez</button>';
   irA('e7');
   luego(() => {                       // el gran momento: aparece el monto
@@ -174,6 +176,13 @@ function mostrarFinal() {
   [5000, 6200, 7400].forEach(ms => luego(() => explosion(azar(W * .15, W * .85), azar(H * .12, H * .4), 55, 8), ms));
   luego(() => lluvia(60), 8300);
 }
+
+document.addEventListener('click', ev => {
+  if (!ev.target.closest('#cobrar')) return;   // el enlace abre TikTok; aquí solo se copia el mensaje
+  navigator.clipboard?.writeText(CONFIG.regalo.cobrar.mensaje)
+    .then(() => $('#aviso').textContent = '¡Mensaje copiado! Pégalo en TikTok 💌')
+    .catch(() => $('#aviso').textContent = `Escríbeme: ${CONFIG.regalo.cobrar.mensaje}`);
+});
 
 document.addEventListener('click', ev => {
   const b = ev.target.closest('button');
